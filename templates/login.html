@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Choose Role</h2>
+<div class="d-flex gap-3 my-3">
+  <a class="btn btn-primary" href="{{ url_for('set_role', role='admin') }}">I'm Admin</a>
+  <a class="btn btn-success" href="{{ url_for('set_role', role='borrower') }}">I'm Borrower</a>
+</div>
+<p class="text-muted">No passwords. This is a click-only demo.</p>
+{% endblock %} 

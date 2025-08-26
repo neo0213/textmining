@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>{{ 'Edit' if book else 'New' }} Book</h2>
+<form method="post" class="mt-3">
+  <div class="mb-3">
+    <label class="form-label">Title</label>
+    <input class="form-control" name="title" value="{{ book.title if book else '' }}" required>
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Author</label>
+    <input class="form-control" name="author" value="{{ book.author if book else '' }}" required>
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Description</label>
+    <textarea class="form-control" name="description" rows="4">{{ book.description if book else '' }}</textarea>
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Tags (comma separated)</label>
+    <input class="form-control" name="tags" value="{{ book.tags if book else '' }}">
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Total Copies</label>
+    <input class="form-control" name="copies" type="number" min="1" value="{{ book.copies_total if book else 1 }}">
+  </div>
+  <button class="btn btn-primary" type="submit">Save</button>
+  <a class="btn btn-secondary" href="{{ url_for('list_books') }}">Cancel</a>
+</form>
+{% endblock %} 

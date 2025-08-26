@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Select Borrower</h2>
+<form method="post" class="mt-3" style="max-width: 480px;">
+  <div class="mb-3">
+    <label class="form-label">Borrower</label>
+    <select class="form-select" name="borrower_id" required>
+      {% for b in borrowers %}
+      <option value="{{ b.id }}">{{ b.name }} ({{ b.email }})</option>
+      {% endfor %}
+    </select>
+  </div>
+  <button class="btn btn-success" type="submit">Continue</button>
+</form>
+<p class="mt-3"><a href="{{ url_for('list_borrowers') }}">Need to create a borrower first?</a></p>
+{% endblock %} 

@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Dashboard</h2>
+<div class="row g-3 mb-4">
+  <div class="col-md-3">
+    <div class="card text-bg-light"><div class="card-body"><div class="fw-bold">Books</div><div class="display-6">{{ total_books }}</div></div></div>
+  </div>
+  <div class="col-md-3">
+    <div class="card text-bg-light"><div class="card-body"><div class="fw-bold">Borrowers</div><div class="display-6">{{ total_borrowers }}</div></div></div>
+  </div>
+  <div class="col-md-3">
+    <div class="card text-bg-light"><div class="card-body"><div class="fw-bold">Active Loans</div><div class="display-6">{{ active_loans }}</div></div></div>
+  </div>
+  <div class="col-md-3">
+    <div class="card text-bg-light"><div class="card-body"><div class="fw-bold">Overdue</div><div class="display-6">{{ overdue_loans }}</div></div></div>
+  </div>
+</div>
+
+{% if current_role != 'borrower' %}
+<h4>Sentiment Overview (Top 10)</h4>
+<table class="table table-sm table-striped mb-4">
+  <thead><tr><th>Book</th><th>Reviews</th><th>Avg Compound</th></tr></thead>
+  <tbody>
+    {% for row in sentiment_rows %}
+    <tr>
+      <td><a href="{{ url_for('reviews', book_id=row.book_id) }}">{{ row.title }}</a></td>
+      <td>{{ row.num_reviews }}</td>
+      <td>{{ '%.2f'|format(row.avg_compound or 0.0) }}</td>
+    </tr>
+    {% else %}
+    <tr><td colspan="3" class="text-muted">No reviews yet.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endif %}
+
+<h4>Recent Reviews</h4>
+<div class="list-group">
+  {% for r in recent_reviews %}
+  <a href="{{ url_for('reviews', book_id=r.book.id) }}" class="list-group-item list-group-item-action">
+    <div class="d-flex w-100 justify-content-between">
+      <h6 class="mb-1">{{ r.book.title }}</h6>
+      <small class="text-muted">{{ r.created_at.strftime('%Y-%m-%d %H:%M') }}</small>
+    </div>
+    <p class="mb-1 text-truncate">{{ r.text }}</p>
+    <small>
+      Pos: {{ '%.2f'|format(r.sentiment_pos) }} | Neu: {{ '%.2f'|format(r.sentiment_neu) }} | Neg: {{ '%.2f'|format(r.sentiment_neg) }} | Comp: {{ '%.2f'|format(r.sentiment_compound) }}
+    </small>
+  </a>
+  {% else %}
+  <div class="text-muted">No reviews yet.</div>
+  {% endfor %}
+</div>
+{% endblock %} 

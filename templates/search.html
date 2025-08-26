@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Search</h2>
+<form class="row g-2 mb-3" action="{{ url_for('search') }}">
+  <div class="col-auto">
+    <input class="form-control" name="q" placeholder="Search by title, author, description..." value="{{ q }}">
+  </div>
+  <div class="col-auto">
+    <button class="btn btn-primary" type="submit">Search</button>
+  </div>
+</form>
+
+{% if q %}
+<p class="text-muted">Expanded terms: <span class="badge text-bg-light">{{ terms|join(', ') }}</span></p>
+<div class="list-group">
+  {% for r in results %}
+    <div class="list-group-item">
+      <div class="d-flex w-100 justify-content-between">
+        <h5 class="mb-1">{{ r.book.title }}</h5>
+        <small>Score: {{ r.score }}</small>
+      </div>
+      <p class="mb-1">{{ r.book.author }} — {{ r.book.tags }}</p>
+      <small class="text-muted">{{ r.book.description[:200] }}{% if r.book.description|length > 200 %}…{% endif %}</small>
+    </div>
+  {% else %}
+    <div class="text-muted">No results.</div>
+  {% endfor %}
+</div>
+{% endif %}
+{% endblock %} 
